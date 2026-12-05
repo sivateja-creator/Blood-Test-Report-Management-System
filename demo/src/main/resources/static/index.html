@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Test Report Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Blood Test Report Management System</h1>
+
+        <form id="reportForm">
+
+            <input type="hidden" id="reportId">
+
+            <input type="text" id="patientName" placeholder="Patient Name" required>
+
+            <input type="number" id="patientAge" placeholder="Patient Age" min="1" required>
+
+            <select id="patientGender" required>
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <input type="text" id="testName" placeholder="Test Name" required>
+
+            <input type="number" id="hemoglobinLevel" placeholder="Hemoglobin Level" step="0.01" required>
+
+            <input type="number" id="bloodSugarLevel" placeholder="Blood Sugar Level" step="0.01" required>
+
+            <input type="number" id="cholesterolLevel" placeholder="Cholesterol Level" step="0.01" required>
+
+            <input type="date" id="reportDate" required>
+
+            <select id="reportStatus" required>
+                <option value="">Select Report Status</option>
+                <option value="Completed">Completed</option>
+                <option value="Pending">Pending</option>
+            </select>
+
+            <button type="submit" id="submitBtn">Add Report</button>
+
+            <button type="button" id="cancelBtn" onclick="resetForm()" style="display:none;">
+                Cancel
+            </button>
+
+        </form>
+
+        <h2>All Blood Test Reports</h2>
+
+        <div class="search-box">
+            <input type="number" id="searchId" placeholder="Enter Report ID">
+            <button type="button" onclick="searchReport()">Search</button>
+            <button type="button" onclick="getAllReports()">Show All</button>
+        </div>
+
+        <div class="table-container">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient Name</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Test Name</th>
+                        <th>Hemoglobin</th>
+                        <th>Blood Sugar</th>
+                        <th>Cholesterol</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="reportTable">
+                    <tr>
+                        <td colspan="11">Loading reports...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
